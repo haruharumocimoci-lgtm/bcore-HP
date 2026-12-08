@@ -133,7 +133,7 @@ main { padding-top: 72px; }
 .center { text-align: center; }
 
 /* ===== HERO ===== */
-.hero { padding: clamp(36px, 6vw, 80px) 0 clamp(64px, 8vw, 110px); }
+.hero { padding: clamp(72px, 10vw, 128px) 0; }
 .hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
 .hero__eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 980px; background: var(--sky); color: var(--blue); font-size: 13px; font-weight: 700; }
 .hero__title {
@@ -166,6 +166,48 @@ main { padding-top: 72px; }
 .is-ready .fade--4 { animation-delay: .5s; }
 @keyframes fadeUp { to { opacity: 1; transform: none; } }
 
+/* ===== COVER（表紙：黒の全画面） ===== */
+.cover {
+  position: relative; min-height: 100svh; margin-top: -72px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px clamp(20px, 6vw, 80px) 90px;
+  background: #0c0c0d; color: #ecebe6; overflow: hidden;
+}
+.cover__bg {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 2vh;
+  opacity: .04; pointer-events: none; font-weight: 900; font-size: 14vw; line-height: 1; white-space: nowrap;
+}
+.cover__bg div { animation: marquee 60s linear infinite; }
+.cover__bg div:nth-child(2) { animation-direction: reverse; animation-duration: 80s; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.cover__eyebrow { position: relative; font-size: 11px; font-weight: 700; letter-spacing: .32em; color: #7f7e79; display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.cover__eyebrow::before { content: ""; width: 36px; height: 1px; background: #b8a77f; }
+.cover .hero__title { position: relative; margin-top: 0; font-size: clamp(54px, 12.5vw, 196px); line-height: 1.05; letter-spacing: -.02em; column-gap: .12em; }
+.cover .word--weak { color: #55544f; }
+.cover .neq line { stroke: #b9b7b0; stroke-width: 7; stroke-linecap: butt; }
+.cover .neq .slash { stroke: #b8a77f; stroke-width: 5; }
+.cover__lead { position: relative; margin-top: 44px; font-size: clamp(19px, 2.4vw, 30px); font-weight: 900; letter-spacing: .06em; line-height: 1.5; }
+.cover__note { position: relative; margin-top: 8px; font-size: 13px; color: #7f7e79; letter-spacing: .1em; }
+.cover__cta { position: relative; margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px; }
+.cover .btn { background: #ecebe6; color: #0c0c0d; }
+.cover .btn:hover { background: #fff; }
+.cover .btn--ghost { background: transparent; color: #ecebe6; box-shadow: inset 0 0 0 1px rgba(236,235,230,.4); }
+.cover .btn--ghost:hover { background: rgba(236,235,230,.08); box-shadow: inset 0 0 0 1px #ecebe6; }
+.cover__scroll {
+  position: absolute; right: clamp(20px, 4vw, 48px); bottom: 32px;
+  font-size: 10px; letter-spacing: .3em; color: #7f7e79; writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px;
+}
+.cover__scroll::after { content: ""; width: 1px; height: 56px; background: linear-gradient(#b9b7b0, transparent); animation: cue 2.2s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+/* 表紙の上ではヘッダーを白文字に */
+.on-cover .nav:not(.is-scrolled) .nav__logo,
+.on-cover .nav:not(.is-scrolled) .nav__links a { color: #ecebe6; }
+.on-cover .nav:not(.is-scrolled) .nav__links a::after { background: #ecebe6; }
+.on-cover .nav:not(.is-scrolled) .nav__cta { background: #ecebe6; color: #0c0c0d; }
+.on-cover:not(.is-menu) .nav:not(.is-scrolled) .burger span { background: #ecebe6; }
+.hero__h { font-size: clamp(30px, 4.4vw, 50px); font-weight: 900; line-height: 1.3; margin-top: 18px; text-wrap: balance; }
+.hero__p { margin-top: 16px; color: var(--muted); max-width: 520px; }
+
 /* 動作診断のイメージカード */
 .diag { background: var(--card); border-radius: 28px; padding: 20px; box-shadow: 0 30px 60px -30px rgba(29,43,58,.35), 0 0 0 1px var(--line); }
 .diag__top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
@@ -178,17 +220,17 @@ main { padding-top: 72px; }
 .diag .joint { fill: var(--card); stroke: var(--blue); stroke-width: 3; }
 .diag .guide { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 5 7; fill: none; opacity: .6; }
 .diag .arc { stroke: var(--blue); stroke-width: 3; fill: none; stroke-dasharray: 70; stroke-dashoffset: 70; }
-.is-ready .diag .arc { animation: draw 1s var(--ease) forwards 1.8s; }
+.diag.is-in .arc { animation: draw 1s var(--ease) forwards .8s; }
 .diag .ground { stroke: rgba(29,43,58,.18); stroke-width: 2; }
 .diag__tag {
   position: absolute; padding: 6px 12px; border-radius: 12px; background: var(--card);
   font-size: 12px; font-weight: 700; box-shadow: 0 8px 20px -8px rgba(29,43,58,.35);
   opacity: 0; transform: translateY(8px);
 }
-.is-ready .diag__tag { animation: fadeUp .7s var(--ease) forwards; }
+.diag.is-in .diag__tag { animation: fadeUp .7s var(--ease) forwards; }
 .diag__tag b { color: var(--blue); }
-.diag__tag--1 { top: 8%; left: 6%; animation-delay: 2.1s !important; }
-.diag__tag--2 { bottom: 9%; right: 6%; animation-delay: 2.3s !important; }
+.diag__tag--1 { top: 8%; left: 6%; animation-delay: 1.1s !important; }
+.diag__tag--2 { bottom: 9%; right: 6%; animation-delay: 1.3s !important; }
 .diag__foot { margin-top: 14px; display: flex; gap: 12px; align-items: center; }
 .diag__foot p { font-size: 14px; font-weight: 700; line-height: 1.5; }
 .diag__foot small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
@@ -375,6 +417,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
   .burger { display: block; }
   .hero__grid { grid-template-columns: 1fr; }
   .diag { max-width: 440px; width: 100%; }
+  .cover__scroll { display: none; }
   .can { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .coach { grid-template-columns: 1fr; }
 }
@@ -431,30 +474,44 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== HOME ===================== -->
 <div class="vpage" id="page-home">
+  <section class="cover">
+    <div class="cover__bg" aria-hidden="true">
+      <div>ISSHOKENMEI ≠ HONKI — ISSHOKENMEI ≠ HONKI — ISSHOKENMEI ≠ HONKI — ISSHOKENMEI ≠ HONKI — </div>
+      <div>BIOMECHANICS × ANATOMY — BIOMECHANICS × ANATOMY — BIOMECHANICS × ANATOMY — BIOMECHANICS × ANATOMY — </div>
+    </div>
+    <p class="cover__eyebrow">B-CORE BASEBALL</p>
+    <h1 class="hero__title" aria-label="一生懸命≠本気">
+      <span class="word word--weak" aria-hidden="true" data-split>一生懸命</span>
+      <span class="neq" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <line class="bar" x1="12" y1="38" x2="88" y2="38"/>
+          <line class="bar" x1="12" y1="66" x2="88" y2="66"/>
+          <line class="slash" x1="68" y1="8" x2="32" y2="94"/>
+        </svg>
+      </span>
+      <span class="word" aria-hidden="true" data-split data-after>本気</span>
+    </h1>
+    <p class="cover__lead fade fade--1">課題を明確にして、本気の練習を。</p>
+    <p class="cover__note fade fade--2">（あなたに合った練習を模索します）</p>
+    <div class="cover__cta fade fade--3">
+      <button class="btn" data-open="free">無料で動作診断を受ける <span class="btn__arrow">→</span></button>
+      <a class="btn btn--ghost" href="#plan">プラン・料金を見る</a>
+    </div>
+    <div class="cover__scroll" aria-hidden="true">SCROLL</div>
+  </section>
+
   <section class="hero">
     <div class="wrap hero__grid">
-      <div>
-        <span class="hero__eyebrow">野球の動作改善 B-CORE</span>
-        <h1 class="hero__title" aria-label="一生懸命≠本気">
-          <span class="word word--weak" aria-hidden="true" data-split>一生懸命</span>
-          <span class="neq" aria-hidden="true">
-            <svg viewBox="0 0 100 100">
-              <line class="bar" x1="14" y1="38" x2="86" y2="38"/>
-              <line class="bar" x1="14" y1="66" x2="86" y2="66"/>
-              <line class="slash" x1="66" y1="10" x2="34" y2="92"/>
-            </svg>
-          </span>
-          <span class="word" aria-hidden="true" data-split data-after>本気</span>
-        </h1>
-        <p class="hero__lead fade fade--1">課題を明確にして、本気の練習を。</p>
-        <p class="hero__note fade fade--2">（あなたに合った練習を模索します）</p>
-        <div class="hero__cta fade fade--3">
+      <div class="reveal">
+        <span class="hero__eyebrow">無料パーソナル動作診断</span>
+        <h2 class="hero__h">動画を送るだけで、<br>あなたの課題がわかる。</h2>
+        <p class="hero__p">送っていただいた動画をバイオメカニクス、解剖学などに基づいて分析し、動画にしてワンポイントアドバイス、練習法一つを紹介いたします。</p>
+        <div class="hero__cta">
           <button class="btn" data-open="free">無料で動作診断を受ける <span class="btn__arrow">→</span></button>
-          <a class="btn btn--ghost" href="#plan">プラン・料金を見る</a>
         </div>
       </div>
 
-      <div class="diag fade fade--4" role="img" aria-label="動作診断のイメージ。投球フォームの関節の位置と角度をチェックしている画面">
+      <div class="diag reveal" role="img" aria-label="動作診断のイメージ。投球フォームの関節の位置と角度をチェックしている画面">
         <div class="diag__top"><span class="diag__rec">MOTION CHECK</span><span>動画分析</span></div>
         <div class="diag__screen">
           <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -1093,6 +1150,7 @@ const stripeLinks = stripeTestMode ? STRIPE_TEST_LINKS : STRIPE_LINKS;
 }
 
 /* ===== ページ切り替え ===== */
+const nav = document.getElementById('nav');
 const PAGES = ['home', 'plan', 'store', 'about', 'coach', 'contact', 'cancel', 'legal', 'privacy'];
 // 旧サイトのURL（#price #service #join など）で来た人も迷わないように読み替える
 const ALIASES = { price: 'plan', service: 'plan', join: 'plan', top: 'home', 'delivery-apply': 'contact' };
@@ -1111,12 +1169,18 @@ function showPage() {
   document.body.classList.remove('is-ready');
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
   document.querySelectorAll('.vpage.is-current .reveal:not(.is-in)').forEach(el => io.observe(el));
+  if (typeof navState === 'function') navState();
 }
 addEventListener('hashchange', showPage);
 
 /* ===== ヘッダー ===== */
-const nav = document.getElementById('nav');
-addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 10), { passive: true });
+
+function navState() {
+  nav.classList.toggle('is-scrolled', scrollY > 10);
+  const cover = document.querySelector('.vpage.is-current .cover');
+  document.body.classList.toggle('on-cover', !!cover && scrollY < cover.offsetHeight - 72);
+}
+addEventListener('scroll', navState, { passive: true });
 
 /* ===== ハンバーガーメニュー ===== */
 const burger = document.getElementById('burger');
