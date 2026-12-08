@@ -204,14 +204,14 @@ main { padding-top: 72px; }
 .cover .hero__title { position: relative; margin-top: 0; font-size: clamp(54px, 12vw, 190px); line-height: 1.05; letter-spacing: -.02em; column-gap: .12em; }
 .cover .word--weak { color: #ecebe6; }
 .cover .neq line { stroke: #ecebe6; stroke-width: 6; stroke-linecap: butt; }
-.cover .neq .slash { stroke: #ffb35c; stroke-width: 5; filter: drop-shadow(0 0 10px rgba(255,120,30,.8)); }
+.cover .neq .slash { stroke: #ff3b3b; stroke-width: 5; filter: drop-shadow(0 0 10px rgba(255,20,30,.85)); }
 /* 「本気」は炎 */
 .cover .hero__title { z-index: 1; }
 .cover__fire { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.cover .word--fire { overflow: visible; filter: drop-shadow(0 0 14px rgba(255,100,10,.5)) drop-shadow(0 0 44px rgba(255,50,0,.3)); animation: glow 2.6s ease-in-out infinite; }
-@keyframes glow { 50% { filter: drop-shadow(0 0 20px rgba(255,130,30,.65)) drop-shadow(0 0 60px rgba(255,60,0,.4)); } }
+.cover .word--fire { overflow: visible; filter: drop-shadow(0 0 14px rgba(255,20,30,.55)) drop-shadow(0 0 44px rgba(200,0,10,.4)); animation: glow 2.6s ease-in-out infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 20px rgba(255,40,40,.7)) drop-shadow(0 0 64px rgba(220,0,20,.5)); } }
 .cover .word--fire .char {
-  background: linear-gradient(0deg, #c81e00 0%, #ff5a0a 22%, #ff9a1f 45%, #ffd56a 70%, #fff6dc 100%);
+  background: linear-gradient(0deg, #7a0008 0%, #c4000f 22%, #ff1f2d 48%, #ff6b6b 74%, #ffd9d4 100%);
   background-size: 100% 180%; background-position: 50% 0%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -1278,7 +1278,7 @@ addEventListener('scroll', navState, { passive: true });
       gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(.4, `rgba(${r},${g},${b},.5)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
       x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c;
     };
-    const SPR = [sprite(255, 236, 190), sprite(255, 170, 50), sprite(255, 90, 10), sprite(190, 30, 0)];
+    const SPR = [sprite(255, 200, 190), sprite(255, 60, 50), sprite(210, 10, 20), sprite(120, 0, 10)];
 
     function measure() {
       const r = cover.getBoundingClientRect(), w = word.getBoundingClientRect();
@@ -1328,9 +1328,9 @@ addEventListener('scroll', navState, { passive: true });
         const k = e.life / e.max;
         if (k <= 0 || e.y < -10) { embers.splice(i, 1); continue; }
         ctx.globalAlpha = k;
-        ctx.fillStyle = k > .5 ? '#ffd27a' : '#ff7a1a';
+        ctx.fillStyle = k > .5 ? '#ffb0a8' : '#ff2a2a';
         ctx.beginPath(); ctx.arc(e.x, e.y, e.s, 0, 6.283); ctx.fill();
-        ctx.globalAlpha = k * .35; ctx.drawImage(SPR[1], e.x - e.s * 5, e.y - e.s * 5, e.s * 10, e.s * 10);
+        ctx.globalAlpha = k * .4; ctx.drawImage(SPR[1], e.x - e.s * 5, e.y - e.s * 5, e.s * 10, e.s * 10);
       }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       requestAnimationFrame(frame);
