@@ -208,23 +208,10 @@ main { padding-top: 72px; }
 /* 「本気」は炎 */
 .cover .hero__title { z-index: 1; }
 .cover__fire { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.cover .word--fire { overflow: visible; filter: drop-shadow(0 0 14px rgba(255,20,30,.55)) drop-shadow(0 0 44px rgba(200,0,10,.4)); animation: glow 2.6s ease-in-out infinite; }
-@keyframes glow { 50% { filter: drop-shadow(0 0 20px rgba(255,40,40,.7)) drop-shadow(0 0 64px rgba(220,0,20,.5)); } }
-.cover .word--fire .char {
-  background: linear-gradient(0deg, #7a0008 0%, #c4000f 22%, #ff1f2d 48%, #ff6b6b 74%, #ffd9d4 100%);
-  background-size: 100% 180%; background-position: 50% 0%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.is-ready .cover .word--fire .char {
-  animation: rise .9s var(--ease) forwards, flicker 1.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 60ms + 150ms), calc(var(--i) * -400ms);
-}
-@keyframes flicker {
-  0%, 100% { background-position: 50% 0%; }
-  30% { background-position: 50% 30%; }
-  55% { background-position: 50% 10%; }
-  80% { background-position: 50% 40%; }
-}
+.cover .word--fire { overflow: visible; filter: drop-shadow(0 0 6px rgba(255,60,50,.9)) drop-shadow(0 0 30px rgba(230,0,20,.55)); animation: glow 2.2s ease-in-out infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 10px rgba(255,80,60,1)) drop-shadow(0 0 46px rgba(240,0,20,.7)); } }
+.cover .word--fire .char { color: #fffdf8; }
+.is-ready .cover .word--fire .char { animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 150ms); }
 
 .cover__lead { position: relative; margin-top: 46px; font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: clamp(20px, 2.5vw, 32px); font-weight: 700; letter-spacing: .12em; line-height: 1.6; }
 .cover__note { position: relative; margin-top: 10px; font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 14px; color: #8d8a82; letter-spacing: .14em; }
@@ -1278,7 +1265,7 @@ addEventListener('scroll', navState, { passive: true });
       gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(.4, `rgba(${r},${g},${b},.5)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
       x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c;
     };
-    const SPR = [sprite(255, 200, 190), sprite(255, 60, 50), sprite(210, 10, 20), sprite(120, 0, 10)];
+    const SPR = [sprite(255, 110, 90), sprite(255, 40, 40), sprite(200, 0, 20), sprite(110, 0, 10)];
 
     function measure() {
       const r = cover.getBoundingClientRect(), w = word.getBoundingClientRect();
@@ -1288,14 +1275,20 @@ addEventListener('scroll', navState, { passive: true });
       box = { x: w.left - r.left, y: w.top - r.top, w: w.width, h: w.height };
     }
     function spawn() {
-      const n = mobile ? 4 : 7;
+      const n = mobile ? 6 : 12;
       for (let i = 0; i < n; i++) {
-        const life = (mobile ? 18 : 26) + Math.random() * (mobile ? 16 : 26);
+        const life = (mobile ? 20 : 28) + Math.random() * (mobile ? 18 : 30);
+        // 文字の周り（下・左右・後ろ）から炎を出す
+        const side = Math.random();
+        let x, y;
+        if (side < .5) { x = box.x + box.w * (-.06 + Math.random() * 1.12); y = box.y + box.h * (.75 + Math.random() * .25); }
+        else if (side < .75) { x = box.x + box.w * (-.08 + Math.random() * .12); y = box.y + box.h * (.15 + Math.random() * .85); }
+        else if (side < .9) { x = box.x + box.w * (.96 + Math.random() * .12); y = box.y + box.h * (.15 + Math.random() * .85); }
+        else { x = box.x + box.w * Math.random(); y = box.y + box.h * (.1 + Math.random() * .6); }
         parts.push({
-          x: box.x + box.w * (.06 + Math.random() * .88),
-          y: box.y + box.h * (.12 + Math.random() * .4),
-          vx: (Math.random() - .5) * .5, vy: -(.9 + Math.random() * 1.6),
-          s: box.h * (.06 + Math.random() * .1), life, max: life
+          x, y,
+          vx: (Math.random() - .5) * .7, vy: -(1 + Math.random() * 2),
+          s: box.h * (.07 + Math.random() * .11), life, max: life
         });
       }
       if (Math.random() < (mobile ? .15 : .4)) {
@@ -1319,7 +1312,7 @@ addEventListener('scroll', navState, { passive: true });
         if (k <= 0) { parts.splice(i, 1); continue; }
         const spr = k > .85 ? SPR[0] : k > .55 ? SPR[1] : k > .25 ? SPR[2] : SPR[3];
         const size = p.s * (0.35 + k * .8);
-        ctx.globalAlpha = Math.min(1, k * 1.6) * .42;
+        ctx.globalAlpha = Math.min(1, k * 1.6) * .5;
         ctx.drawImage(spr, p.x - size, p.y - size, size * 2, size * 2);
       }
       for (let i = embers.length - 1; i >= 0; i--) {
