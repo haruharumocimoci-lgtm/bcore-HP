@@ -386,6 +386,39 @@ main { padding-top: 72px; }
 .statement { font-size: clamp(22px, 3.2vw, 36px); font-weight: 900; line-height: 1.65; text-wrap: balance; }
 .statement mark { background: linear-gradient(transparent 62%, var(--sky) 62%); color: inherit; padding: 0 .1em; }
 
+/* ===== MESSAGE：私たちの願い ===== */
+.wish { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.wish__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
+.wish__head { position: sticky; top: 120px; }
+.wish__h { margin-top: 18px; font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 900; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.5; white-space: nowrap; letter-spacing: .04em; }
+.wish .ib { display: inline-block; }
+.wish__h .hl { background: linear-gradient(transparent 66%, var(--sky) 66%); }
+.wish__sign { margin-top: 28px; font-size: 13px; color: var(--muted); letter-spacing: .14em; }
+.wish__body { display: grid; gap: clamp(36px, 5vw, 56px); }
+.wish__p { font-size: clamp(16px, 1.8vw, 18px); line-height: 2.2; color: #3a4654; }
+.wish__voice { font-family: "Noto Serif JP", serif; font-size: clamp(24px, 3.4vw, 38px); font-weight: 700; line-height: 1.5; color: rgba(29,43,58,.32); letter-spacing: .04em; }
+.wish__voice small { display: block; margin-top: 10px; font-family: "Noto Sans JP", sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: .06em; }
+.wish__hope { padding: clamp(28px, 4vw, 40px); background: var(--bg); border-radius: 18px; }
+.wish__hope p { font-size: clamp(18px, 2.2vw, 23px); font-weight: 900; line-height: 1.9; }
+.wish__hope mark { background: linear-gradient(transparent 62%, var(--sky) 62%); color: inherit; }
+.wish__ask { font-family: "Noto Serif JP", serif; font-size: clamp(26px, 3.6vw, 40px); font-weight: 900; line-height: 1.55; }
+.wish__ask b { color: var(--blue); }
+.wish__together { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.wish__together div { padding: 22px 18px; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.wish__together small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--blue); }
+.wish__together b { display: block; margin-top: 6px; font-size: 17px; }
+.wish__together span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+@media (max-width: 960px) {
+  .wish__grid { grid-template-columns: 1fr; }
+  .wish__head { position: static; }
+}
+@media (max-width: 520px) {
+  .wish__together { grid-template-columns: 1fr; gap: 8px; }
+  .wish__together div { display: grid; grid-template-columns: 34px auto 1fr; align-items: center; gap: 10px; text-align: left; padding: 14px 16px; }
+  .wish__together b { margin: 0; font-size: 15px; }
+  .wish__together span { margin: 0; font-size: 12px; text-align: right; }
+  .wish__together span br { display: none; }
+}
 /* ===== STORY：お前は本気じゃない ===== */
 .story { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 80% 0%, #24211b 0%, #0b0b0c 62%); color: #ecebe6; padding: clamp(96px, 13vw, 168px) 0; }
 .story::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(236,235,230,.035) 0 1px, transparent 1px 120px); pointer-events: none; }
@@ -719,6 +752,30 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
           <h3>本気</h3>
           <p>課題を明確にして<br>狙って変える練習</p>
           <ul><li>動作から課題を見つける</li><li>自分に合った練習法を選ぶ</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wish" aria-labelledby="wish-h">
+    <div class="wrap wish__grid">
+      <div class="wish__head reveal">
+        <p class="kicker">MESSAGE</p>
+        <h2 class="wish__h" id="wish-h"><span class="hl">後悔</span>だけは、<br><span class="ib">してほしくない。</span></h2>
+        <p class="wish__sign">── B-CORE コーチ一同</p>
+      </div>
+      <div class="wish__body">
+        <p class="wish__p reveal">私たちは、結果としてレギュラーで試合に出ることができました。<br>それでも今、ふと思うときがあるのです。</p>
+        <p class="wish__voice reveal">「もっと、<span class="ib">できたんじゃないか？」</span><small>── これって、後悔ですよね。</small></p>
+        <div class="wish__hope reveal">
+          <p>皆様には、<span class="ib">後悔だけはしてほしくない。</span><br><mark>「やり切った」と心から思える</mark>、<br>本気の日々を過ごしてほしい。</p>
+        </div>
+        <p class="wish__ask reveal">だから、<br><b>我々と毎日、<span class="ib">挑戦しませんか？</span></b></p>
+        <p class="wish__p reveal">我々は選手ではありません。でも、皆様と同じように目標を持って、毎日挑戦しています。挑戦するから、失敗もある。お互いに失敗を恐れず、一緒に挑戦し続けましょう。</p>
+        <div class="wish__together reveal" aria-label="挑戦のサイクル">
+          <div><small>01</small><b>目標を持つ</b><span>なりたい姿を<br>はっきりさせる</span></div>
+          <div><small>02</small><b>挑戦する</b><span>考えて、<br>本気でやってみる</span></div>
+          <div><small>03</small><b>失敗から学ぶ</b><span>失敗は<br>挑戦した証</span></div>
         </div>
       </div>
     </div>
