@@ -385,6 +385,37 @@ main { padding-top: 72px; }
 /* ===== STATEMENT / CTA ===== */
 .statement { font-size: clamp(22px, 3.2vw, 36px); font-weight: 900; line-height: 1.65; text-wrap: balance; }
 .statement mark { background: linear-gradient(transparent 62%, var(--sky) 62%); color: inherit; padding: 0 .1em; }
+
+/* ===== STORY：お前は本気じゃない ===== */
+.story { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 80% 0%, #24211b 0%, #0b0b0c 62%); color: #ecebe6; padding: clamp(96px, 13vw, 168px) 0; }
+.story::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(236,235,230,.035) 0 1px, transparent 1px 120px); pointer-events: none; }
+.story .wrap { position: relative; max-width: 880px; }
+.story__kicker { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700; letter-spacing: .32em; color: #c4ae7c; }
+.story__kicker::before { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, #c4ae7c); }
+.story__quote { margin-top: 40px; font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 900; font-size: clamp(34px, 6.4vw, 76px); line-height: 1.3; letter-spacing: .04em; }
+.story__quote .q { color: #c4ae7c; font-weight: 400; margin-right: .1em; }
+.story__now { margin-top: 22px; font-family: "Noto Serif JP", serif; font-size: clamp(16px, 2vw, 20px); color: #a9a59b; letter-spacing: .2em; }
+.story__body { margin-top: clamp(56px, 8vw, 96px); display: grid; gap: clamp(40px, 6vw, 72px); }
+.story__line { font-size: clamp(17px, 2vw, 21px); line-height: 2.1; color: #cfccc4; }
+.story__line strong { color: #ecebe6; font-weight: 900; }
+.story .em { font-size: 1.35em; font-weight: 900; color: #fff; background: linear-gradient(transparent 64%, rgba(196,174,124,.35) 64%); padding: 0 .1em; }
+.story__qa { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 40px; padding: clamp(28px, 4vw, 44px) 0; border-top: 1px solid rgba(236,235,230,.12); border-bottom: 1px solid rgba(236,235,230,.12); }
+.story__qa p { font-size: clamp(18px, 2.3vw, 24px); font-weight: 700; line-height: 1.8; }
+.story__qa small { display: block; font-size: 12px; letter-spacing: .24em; color: #8d8a82; margin-bottom: 6px; font-weight: 700; }
+.story__no { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(64px, 11vw, 132px); line-height: 1; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1.5px #c4ae7c; position: relative; }
+.story__no::after { content: "NO"; position: absolute; inset: 0; color: #ecebe6; -webkit-text-stroke: 0; clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.65,0,.35,1) .5s; }
+.story__qa.is-in .story__no::after { clip-path: inset(0 0 0 0); }
+.story__warn { position: relative; padding-left: clamp(20px, 3vw, 32px); border-left: 2px solid #c4ae7c; font-size: clamp(19px, 2.4vw, 26px); font-weight: 700; line-height: 1.9; color: #ecebe6; }
+.story__end { text-align: center; padding-top: clamp(16px, 3vw, 32px); }
+.story__end p { font-size: clamp(17px, 2vw, 21px); line-height: 2.1; color: #cfccc4; }
+.story__end h3 { margin-top: 18px; font-family: "Noto Serif JP", serif; font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; line-height: 1.6; color: #fff; }
+.story__end h3 b { color: #e3cf98; }
+.story__end .btn { margin-top: 40px; }
+.story .reveal { transition-duration: 1.2s; }
+@media (max-width: 520px) {
+  .story__qa { grid-template-columns: 1fr; }
+  .story__no { justify-self: end; }
+}
 .cta { border-radius: 32px; background: var(--ink); color: var(--bg); padding: clamp(44px, 7vw, 80px) clamp(24px, 5vw, 64px); text-align: center; }
 .cta h2 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 900; line-height: 1.3; }
 .cta p { margin-top: 12px; color: rgba(247,245,240,.72); }
@@ -628,6 +659,34 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
           <p>ワンポイントアドバイス動画<small>＋ あなたに合った練習法を一つ</small></p>
         </div>
         <p class="diag__note">※ 画面はイメージです</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <p class="story__kicker reveal">STORY</p>
+      <h2 class="story__quote reveal" id="story-h"><span class="q">「</span>お前は、<br>本気じゃない。<span class="q">」</span></h2>
+      <p class="story__now reveal">── 今だから、わかるんです。</p>
+
+      <div class="story__body">
+        <p class="story__line reveal">「お前は一生懸命なだけ」<br>ずっと、そう言われてきました。</p>
+
+        <div class="story__qa reveal">
+          <div>
+            <p><small>振り返ってみて</small>チームで一番練習した。<br>その自負はあります。</p>
+            <p style="margin-top:18px"><small>では</small>その時、レギュラーだったか？</p>
+          </div>
+          <span class="story__no" aria-label="答えはNO">NO</span>
+        </div>
+
+        <p class="story__warn reveal">考えてやらないと、<br>その練習はあなたにとって<br><span style="color:#e3cf98">無意味かもしれない。</span></p>
+
+        <div class="story__end reveal">
+          <p><span class="em">「本気」</span>とは何かを知って、<br>野球人生が変わりました。</p>
+          <h3>この経験をするきっかけを、<br><b>あなたにも。</b></h3>
+          <button class="btn btn--light" data-open="free">まずは無料で動作診断 <span class="btn__arrow">→</span></button>
+        </div>
       </div>
     </div>
   </section>
