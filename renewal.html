@@ -207,16 +207,21 @@ main { padding-top: 72px; }
 .cover .neq .slash { stroke: #d6c08a; stroke-width: 5; filter: drop-shadow(0 0 8px rgba(214,192,138,.75)); }
 /* 「本気」は光沢から現れる */
 .cover .hero__title { z-index: 1; }
-.cover .word--shine { position: relative; overflow: visible; animation: shineGlow 2.4s var(--ease) 1.2s both; }
+.cover .word--shine { position: relative; overflow: visible; animation: shineGlow 2s var(--ease) .95s both, shineGlowPulse 4.5s ease-in-out 3s infinite; }
 @keyframes shineGlow {
   0% { filter: none; }
   45% { filter: drop-shadow(0 0 18px rgba(255,255,255,.85)) drop-shadow(0 0 50px rgba(214,192,138,.6)); }
-  100% { filter: drop-shadow(0 0 10px rgba(255,255,255,.25)); }
+  100% { filter: drop-shadow(0 0 12px rgba(255,255,255,.4)) drop-shadow(0 0 30px rgba(214,192,138,.25)); }
+}
+@keyframes shineGlowPulse {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(255,255,255,.4)) drop-shadow(0 0 30px rgba(214,192,138,.25)); }
+  18% { filter: drop-shadow(0 0 20px rgba(255,255,255,.75)) drop-shadow(0 0 46px rgba(233,215,166,.55)); }
+  40% { filter: drop-shadow(0 0 12px rgba(255,255,255,.4)) drop-shadow(0 0 30px rgba(214,192,138,.25)); }
 }
 .cover .word--shine .char {
   transform: none;
   background:
-    linear-gradient(100deg, rgba(233,215,166,0) 40%, rgba(233,215,166,.95) 50%, rgba(233,215,166,0) 60%),
+    linear-gradient(100deg, rgba(201,168,90,0) 38%, rgba(201,168,90,.95) 44.5%, #fff4d2 48.5%, #ffffff 50%, #fff4d2 51.5%, rgba(201,168,90,.95) 55.5%, rgba(201,168,90,0) 62%),
     linear-gradient(100deg, #fffdf8 0%, #fffdf8 38%, #ffffff 44%, #fff6dc 47%, rgba(255,255,255,.9) 50%, rgba(255,255,255,0) 56%, rgba(255,255,255,0) 100%);
   background-size: 260% 100%, 320% 100%;
   background-position: 200% 0, 100% 0;
@@ -224,12 +229,12 @@ main { padding-top: 72px; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .is-ready .cover .word--shine .char {
-  animation: reveal 1.6s cubic-bezier(.65, 0, .35, 1) forwards, sheen 6s var(--ease) infinite;
-  animation-delay: calc(var(--i) * 160ms + .1s), calc(var(--i) * 120ms + 4s);
+  animation: reveal 1.3s cubic-bezier(.65, 0, .35, 1) forwards, sheen 4.5s cubic-bezier(.45, 0, .25, 1) infinite;
+  animation-delay: calc((var(--i) - 10) * 120ms + 1.15s), calc((var(--i) - 10) * 90ms + 3s);
 }
 @keyframes reveal { to { background-position: 200% 0, 0 0; } }
 /* 現れたあと、ときどき金色の光沢が文字の上を走る */
-@keyframes sheen { 0% { background-position: 200% 0, 0 0; } 30%, 100% { background-position: -100% 0, 0 0; } }
+@keyframes sheen { 0% { background-position: 200% 0, 0 0; } 45%, 100% { background-position: -100% 0, 0 0; } }
 .cover__lead { position: relative; margin-top: 46px; font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: clamp(20px, 2.5vw, 32px); font-weight: 700; letter-spacing: .12em; line-height: 1.6; }
 .cover__note { position: relative; margin-top: 10px; font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 14px; color: #8d8a82; letter-spacing: .14em; }
 .cover__cta { position: relative; margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px; }
