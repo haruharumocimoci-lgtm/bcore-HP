@@ -114,6 +114,8 @@ body.is-locked { overflow: hidden; }
 .btn--ghost:hover { background: rgba(29,43,58,.05); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn--light { background: var(--bg); color: var(--ink); }
 .btn--light:hover { background: #fff; }
+.btn--line { background: #06c755; color: #fff; padding: 10px 22px; font-size: 14px; margin-bottom: 8px; }
+.btn--line:hover { background: #05b34c; }
 .btn--disabled, .btn[aria-disabled="true"] { opacity: .35; pointer-events: none; }
 
 /* ===== PAGES ===== */
@@ -587,7 +589,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <a href="#coach" data-key="coach">コーチ</a>
       <a href="#contact" data-key="contact">お問い合わせ</a>
     </nav>
-    <button class="btn nav__cta" data-open="free">無料診断</button>
+    <a class="btn nav__cta" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料診断</a>
     <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
       <span></span><span></span><span></span>
     </button>
@@ -601,7 +603,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
   <a href="#about">B-COREについて<span>ABOUT</span></a>
   <a href="#coach">コーチ<span>COACH</span></a>
   <a href="#contact">お問い合わせ<span>CONTACT</span></a>
-  <button class="btn" data-open="free">無料で動作診断を受ける →</button>
+  <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料で動作診断を受ける →</a>
 </div>
 
 <main>
@@ -641,7 +643,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     </h1>
     <p class="cover__lead fade fade--1">課題を明確にして、本気の練習を。</p>
     <div class="cover__cta fade fade--3">
-      <button class="btn" data-open="free">無料で動作診断を受ける <span class="btn__arrow">→</span></button>
+      <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料で動作診断を受ける <span class="btn__arrow">→</span></a>
       <a class="btn btn--ghost" href="#plan">プラン・料金を見る</a>
     </div>
     <nav class="cover__bar" aria-label="サービス">
@@ -659,7 +661,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
         <h2 class="hero__h">動画を送るだけで、<br>あなたの課題がわかる。</h2>
         <p class="hero__p">送っていただいた動画をバイオメカニクス、解剖学などに基づいて分析し、動画にしてワンポイントアドバイス、練習法一つを紹介いたします。</p>
         <div class="hero__cta">
-          <button class="btn" data-open="free">無料で動作診断を受ける <span class="btn__arrow">→</span></button>
+          <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料で動作診断を受ける <span class="btn__arrow">→</span></a>
         </div>
       </div>
 
@@ -720,7 +722,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
         <div class="story__end reveal">
           <p><span class="em">「本気」</span>とは何かを知って、<br>野球人生が変わりました。</p>
           <h3>この経験をするきっかけを、<br><b>あなたにも。</b></h3>
-          <button class="btn btn--light" data-open="free">まずは無料で動作診断 <span class="btn__arrow">→</span></button>
+          <a class="btn btn--light" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">まずは無料で動作診断 <span class="btn__arrow">→</span></a>
         </div>
       </div>
     </div>
@@ -788,11 +790,11 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <h2 class="h2 reveal">無料動作診断の流れ</h2>
       <p class="lead">動画を送るだけで、今の課題と練習法がわかります。</p>
       <div class="flow reveal">
-        <div class="step"><span class="step__n">1</span><h3>動画を送る</h3><p>投球・打撃などのフォーム動画をお送りください。</p></div>
+        <div class="step"><span class="step__n">1</span><h3>LINEで動画を送る</h3><p>LINEで友だち追加して、投球・打撃などのフォーム動画をお送りください。</p></div>
         <div class="step"><span class="step__n">2</span><h3>科学的に分析</h3><p>バイオメカニクス・解剖学などに基づいて動作を分析します。</p></div>
         <div class="step"><span class="step__n">3</span><h3>動画でお返し</h3><p>ワンポイントアドバイスと練習法を一つ、動画にしてお届けします。</p></div>
       </div>
-      <div class="center" style="margin-top:36px"><button class="btn" data-open="free">無料診断を申し込む <span class="btn__arrow">→</span></button></div>
+      <div class="center" style="margin-top:36px"><a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料診断を申し込む <span class="btn__arrow">→</span></a></div>
     </div>
   </section>
 
@@ -833,7 +835,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <div class="cta reveal">
         <h2>まずは、課題を知ろう。</h2>
         <p>無料パーソナル動作診断は、動画を送るだけ。</p>
-        <button class="btn btn--light" data-open="free">無料診断を申し込む <span class="btn__arrow">→</span></button>
+        <a class="btn btn--light" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料診断を申し込む <span class="btn__arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -858,7 +860,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
             <b>特典</b>
             送っていただいた動画をバイオメカニクス、解剖学などに基づいて分析し、動画にしてワンポイントアドバイス、練習法一つを紹介いたします。
           </div>
-          <button class="btn" data-open="free">診断を申し込む <span class="btn__arrow">→</span></button>
+          <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">診断を申し込む <span class="btn__arrow">→</span></a>
         </article>
 
         <article class="pcard reveal">
@@ -1037,8 +1039,9 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     <p class="doc__lead">体験のご相談、サービス内容のご質問など、以下のいずれかの方法でお気軽にご連絡ください。</p>
     <dl>
       <div><dt>メール</dt><dd><a href="mailto:info@b-core.space">info@b-core.space</a></dd></div>
+      <div><dt>LINE公式アカウント</dt><dd><a class="btn btn--line" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">LINEで友だち追加</a><br><span style="color:var(--muted)">無料動作診断のお申し込みはこちらから。</span></dd></div>
       <div><dt>Instagram DM</dt><dd><a href="https://www.instagram.com/yhyhyear/" target="_blank" rel="noopener">@yhyhyear</a><br><span style="color:var(--muted)">DMでのご連絡が最もスムーズです。</span></dd></div>
-      <div><dt>無料動作診断・<br>Zoomレッスン</dt><dd><button class="link" data-open="free">無料動作診断の申し込み文面</button>　／　<button class="link" data-open="zoom">Zoomレッスンの申し込み文面</button></dd></div>
+      <div><dt>無料動作診断・<br>Zoomレッスン</dt><dd><a class="link" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料動作診断はLINEから</a>　／　<button class="link" data-open="zoom">Zoomレッスンの申し込み文面</button></dd></div>
       <div id="delivery-apply"><dt>デリバリー野球塾の<br>お申し込み</dt><dd>上記のメールまたはInstagram DMで、以下をお知らせください。<br>・ご希望の日時（第2希望まであるとスムーズです）<br>・ご希望の場所（公園など）<br>・参加人数（1回のレッスンは最大3人まで）<br>・選手の学年<br>料金は1時間 4,500円（税込）。お支払いはレッスン当日に現金でお願いいたします。</dd></div>
     </dl>
   </div></div></section>
