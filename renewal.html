@@ -471,11 +471,6 @@ main { padding-top: 72px; }
 .page-head + .sec { padding-top: 0; }
 
 /* ===== ABOUT ===== */
-.about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.about article { background: var(--card); border-radius: var(--radius); padding: 30px 28px; box-shadow: 0 0 0 1px var(--line); }
-.about h3 { font-size: 20px; font-weight: 900; display: flex; gap: 12px; align-items: center; }
-.about h3 span { width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--blue); font-size: 13px; display: grid; place-items: center; flex: none; }
-.about p { margin-top: 12px; color: var(--muted); font-size: 15px; }
 
 /* ===== STORE ===== */
 .store { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); background: var(--card); border-radius: 28px; padding: clamp(18px, 3vw, 32px); box-shadow: 0 0 0 1px var(--line); align-items: start; }
@@ -566,7 +561,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 @media (max-width: 720px) {
   .versus { grid-template-columns: 1fr; }
   .versus__mid { font-size: 30px; }
-  .flow, .price, .coaches, .about, .store { grid-template-columns: 1fr; }
+  .flow, .price, .coaches, .store { grid-template-columns: 1fr; }
   .step:not(:last-child)::after { top: auto; bottom: -15px; right: 50%; transform: translateX(50%) rotate(135deg); }
   .doc dl > div { grid-template-columns: 1fr; gap: 4px; }
   .foot { grid-template-columns: 1fr; }
@@ -591,7 +586,6 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     <nav class="nav__links" aria-label="メニュー">
       <a href="#plan" data-key="plan">プラン・料金</a>
       <a href="#store" data-key="store">ストア</a>
-      <a href="#about" data-key="about">B-COREについて</a>
       <a href="#coach" data-key="coach">コーチ</a>
       <a href="#contact" data-key="contact">お問い合わせ</a>
     </nav>
@@ -606,7 +600,6 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
   <a href="#home">トップ<span>HOME</span></a>
   <a href="#plan">プラン・料金<span>PLAN</span></a>
   <a href="#store">ストア<span>STORE</span></a>
-  <a href="#about">B-COREについて<span>ABOUT</span></a>
   <a href="#coach">コーチ<span>COACH</span></a>
   <a href="#contact">お問い合わせ<span>CONTACT</span></a>
   <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料で動作診断を受ける →</a>
@@ -835,7 +828,6 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     <div class="wrap center">
       <p class="kicker">PHILOSOPHY</p>
       <p class="statement reveal" style="margin-top:14px">私たちが理想とする人材は、<br><mark>自分から考え、行動できる人材</mark>です。</p>
-      <div style="margin-top:28px"><a class="btn btn--ghost" href="#about">B-COREについて <span class="btn__arrow">→</span></a></div>
     </div>
   </section>
 
@@ -969,38 +961,6 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
           <p class="store__foot" id="storeNote">※ 購入方法についてはお問い合わせください。</p>
         </div>
       </article>
-    </div>
-  </section>
-</div>
-
-<!-- ===================== ABOUT ===================== -->
-<div class="vpage" id="page-about">
-  <header class="page-head"><div class="wrap">
-    <p class="kicker">ABOUT</p>
-    <h1>B-COREについて</h1>
-  </div></header>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="about">
-        <article class="reveal">
-          <h3><span>01</span>朝から動く</h3>
-          <p>朝から動く人は、誠実性や自己管理能力が高い傾向にあります。だからこそ、志の高い仲間が集まる環境とコミュニティが自然に生まれます。平日午前6時、仲間と一緒に一日をスタートしましょう。</p>
-        </article>
-        <article class="reveal">
-          <h3><span>02</span>対話型の指導</h3>
-          <p>指示型ではなく対話型。選手に常に疑問と考えを持たせ、思考力とコミュニケーション能力を鍛えます。こちらから技術指導を押し付けることはしません。ただし、聞かれたら100で返せる準備をしています。</p>
-        </article>
-        <article class="reveal">
-          <h3><span>03</span>技術の先にあるもの</h3>
-          <p>野球から、人生に生かせる考え方や人間性を学ぶ。その結果として技術が伸びる。ノートや日記も活用し、主体性を持って自発的に行動できる人材を育てます。</p>
-        </article>
-        <article class="reveal">
-          <h3><span>04</span>保護者も学べる</h3>
-          <p>子どもの成長には、保護者がつくる環境が大きく影響します。だからB-COREは保護者も一緒に学べる場を用意。家庭とチームの両輪で選手を伸ばします。</p>
-        </article>
-      </div>
-      <p class="statement center reveal" style="margin-top:72px">私たちが理想とする人材は、<br><mark>自分から考え、行動できる人材</mark>です。</p>
     </div>
   </section>
 </div>
@@ -1374,9 +1334,9 @@ const stripeLinks = stripeTestMode ? STRIPE_TEST_LINKS : STRIPE_LINKS;
 
 /* ===== ページ切り替え ===== */
 const nav = document.getElementById('nav');
-const PAGES = ['home', 'plan', 'store', 'about', 'coach', 'contact', 'cancel', 'legal', 'privacy'];
+const PAGES = ['home', 'plan', 'store', 'coach', 'contact', 'cancel', 'legal', 'privacy'];
 // 旧サイトのURL（#price #service #join など）で来た人も迷わないように読み替える
-const ALIASES = { price: 'plan', service: 'plan', join: 'plan', top: 'home', 'delivery-apply': 'contact' };
+const ALIASES = { price: 'plan', service: 'plan', join: 'plan', top: 'home', about: 'home', 'delivery-apply': 'contact' };
 
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
