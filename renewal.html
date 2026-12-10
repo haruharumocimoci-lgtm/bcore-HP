@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B-CORE | 一生懸命≠本気</title>
 <meta name="claude:search" content="野球塾B-COREの公式サイトのリニューアル案。明るい生成り色の背景に深いネイビーの文字で、「一生懸命≠本気」の見出しが動くトップページ、プラン・料金、ストア、コーチ紹介などをメニューで切り替えて見られる。無料動作診断やZoomレッスンの申し込み文面をコピーできる。">
-<meta name="description" content="課題を明確にして本気の練習を。B-COREはあなたに合った練習を一緒に模索します。無料パーソナル動作診断・Zoomレッスン・デリバリー野球塾。">
+<meta name="description" content="課題を明確にして本気の練習を。B-COREはあなたに合った練習を一緒に模索します。無料パーソナル動作診断・Zoomレッスン・デリバリー個別指導。">
 <meta property="og:title" content="B-CORE | 一生懸命≠本気">
 <meta property="og:description" content="課題を明確にして本気の練習を。無料パーソナル動作診断・Zoomレッスン受付中。">
 <meta property="og:type" content="website">
@@ -372,6 +372,11 @@ main { padding-top: 72px; }
 .pcard__price { margin-top: 8px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .pcard__price strong { font-size: clamp(40px, 4.6vw, 54px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
 .pcard__price span { font-size: 14px; color: var(--muted); font-weight: 700; }
+.pcard--wide { grid-column: 1 / -1; }
+.can__more { margin-top: 22px; font-size: 15px; color: var(--muted); }
+.can__more a { margin-left: 8px; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pcard__price strong.pcard__ask { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: .02em; }
+.pcard__desc { margin: 14px 0 22px; color: var(--muted); line-height: 1.9; }
 .check { margin-top: 18px; display: grid; gap: 10px; font-size: 15px; }
 .check li { position: relative; padding-left: 30px; line-height: 1.6; }
 .check li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--sky); }
@@ -649,7 +654,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     <nav class="cover__bar" aria-label="サービス">
       <a href="#plan"><small>01</small>無料パーソナル動作診断<b>¥0</b></a>
       <a href="#plan"><small>02</small>Zoomレッスン<b>¥4,000</b></a>
-      <a href="#plan"><small>03</small>デリバリー野球塾<b>¥4,500</b></a>
+      <a href="#plan"><small>03</small>デリバリー個別指導<b>¥4,500</b></a>
     </nav>
     <div class="cover__scroll" aria-hidden="true">SCROLL</div>
   </section>
@@ -778,9 +783,10 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <div class="can reveal">
         <a href="#plan"><span class="can__num">01</span><h3>無料パーソナル<br>動作診断</h3><p>動画を送るだけ。分析してアドバイス動画をお返しします。</p><span class="can__price">¥0<span>詳しく →</span></span></a>
         <a href="#plan"><span class="can__num">02</span><h3>Zoom<br>レッスン</h3><p>オンラインで1時間。ご自宅から受けられます。</p><span class="can__price">¥4,000<span>/ 1回</span></span></a>
-        <a href="#plan"><span class="can__num">03</span><h3>デリバリー<br>野球塾</h3><p>ご希望の時間・場所・公園へ出張。1回最大3人まで。</p><span class="can__price">¥4,500<span>/ 1時間</span></span></a>
-        <a href="#store"><span class="can__num">04</span><h3>スパサブ</h3><p>B-COREのオリジナル商品。S・M・Lの3サイズ。</p><span class="can__price">¥300<span>ストア →</span></span></a>
+        <a href="#plan"><span class="can__num">03</span><h3>デリバリー<br>個別指導</h3><p>ご希望の時間・場所・公園へ出張。神奈川県内のみ・交通費別途。</p><span class="can__price">¥4,500<span>/ 1時間</span></span></a>
+        <a href="#plan"><span class="can__num">04</span><h3>LINE<br>指導</h3><p>相談・アドバイス無制限。動画分析・フィードバックも。</p><span class="can__price">¥3,000<span>/ 月</span></span></a>
       </div>
+      <p class="can__more reveal">チーム指導・外部指導も承ります。<a href="#contact">お問い合わせください →</a></p>
     </div>
   </section>
 
@@ -876,26 +882,34 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
         </article>
 
         <article class="pcard reveal">
-          <div class="pcard__tags"><span class="tag tag--blue">出張</span><span class="tag">当日現金払い</span></div>
-          <h3>デリバリー野球塾</h3>
-          <div class="pcard__price"><strong>¥4,500</strong><span>/ 1時間（税込）</span></div>
+          <div class="pcard__tags"><span class="tag tag--blue">出張</span><span class="tag">神奈川県内のみ</span></div>
+          <h3>デリバリー個別指導</h3>
+          <div class="pcard__price"><strong>¥4,500</strong><span>/ 1時間（税込）＋ 交通費別途</span></div>
           <ul class="check">
-            <li>ご希望の時間・場所・公園へ出張<small>※日時・場所は要相談</small></li>
-            <li>1回のレッスンは最大3人まで<small>※ご要望に最大限お応えします</small></li>
+            <li>ご希望の時間・場所・公園へ出張<small>※神奈川県内のみ。日時・場所は要相談</small></li>
+            <li>交通費は別途いただきます</li>
             <li>お支払いはレッスン当日に現金で</li>
           </ul>
           <a class="btn btn--ghost" href="#contact">お申し込み方法を見る <span class="btn__arrow">→</span></a>
         </article>
 
         <article class="pcard reveal">
-          <div class="pcard__tags"><span class="tag tag--blue">ストア</span></div>
-          <h3>スパサブ</h3>
-          <div class="pcard__price"><strong>¥300</strong><span>（税込）</span></div>
+          <div class="pcard__tags"><span class="tag tag--blue">オンライン</span><span class="tag">月額</span></div>
+          <h3>LINE指導</h3>
+          <div class="pcard__price"><strong>¥3,000</strong><span>/ 月</span></div>
           <ul class="check">
-            <li>S・M・Lの3サイズ</li>
-            <li>手のひら：合成皮革／手の甲：ポリエステル</li>
+            <li>相談・アドバイス無制限</li>
+            <li>動画分析・フィードバック</li>
           </ul>
-          <a class="btn btn--ghost" href="#store">ストアで見る <span class="btn__arrow">→</span></a>
+          <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">LINEで申し込む <span class="btn__arrow">→</span></a>
+        </article>
+
+        <article class="pcard pcard--wide reveal">
+          <div class="pcard__tags"><span class="tag tag--blue">チーム・団体</span></div>
+          <h3>チーム指導・外部指導</h3>
+          <div class="pcard__price"><strong class="pcard__ask">お問い合わせください</strong></div>
+          <p class="pcard__desc">チームへの指導や、外部コーチとしての指導も承ります。内容・日程・料金はご相談のうえ決めさせていただきます。</p>
+          <a class="btn btn--ghost" href="#contact">お問い合わせ <span class="btn__arrow">→</span></a>
         </article>
       </div>
 
@@ -1042,7 +1056,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <div><dt>LINE公式アカウント</dt><dd><a class="btn btn--line" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">LINEで友だち追加</a><br><span style="color:var(--muted)">無料動作診断のお申し込みはこちらから。</span></dd></div>
       <div><dt>Instagram DM</dt><dd><a href="https://www.instagram.com/yhyhyear/" target="_blank" rel="noopener">@yhyhyear</a><br><span style="color:var(--muted)">DMでのご連絡が最もスムーズです。</span></dd></div>
       <div><dt>無料動作診断・<br>Zoomレッスン</dt><dd><a class="link" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">無料動作診断はLINEから</a>　／　<button class="link" data-open="zoom">Zoomレッスンの申し込み文面</button></dd></div>
-      <div id="delivery-apply"><dt>デリバリー野球塾の<br>お申し込み</dt><dd>上記のメールまたはInstagram DMで、以下をお知らせください。<br>・ご希望の日時（第2希望まであるとスムーズです）<br>・ご希望の場所（公園など）<br>・参加人数（1回のレッスンは最大3人まで）<br>・選手の学年<br>料金は1時間 4,500円（税込）。お支払いはレッスン当日に現金でお願いいたします。</dd></div>
+      <div id="delivery-apply"><dt>デリバリー個別指導の<br>お申し込み</dt><dd>上記のメールまたはInstagram DMで、以下をお知らせください。<br>・ご希望の日時（第2希望まであるとスムーズです）<br>・ご希望の場所（公園など／神奈川県内のみ）<br>・選手の学年<br>料金は1時間 4,500円（税込）、交通費は別途いただきます。お支払いはレッスン当日に現金でお願いいたします。</dd></div>
     </dl>
   </div></div></section>
 </div>
@@ -1065,7 +1079,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <div><dt>解約後のご利用</dt><dd>お手続き後すぐに使えなくなることはありません。お支払い済みの期間の末日まではそのままサービスをご利用いただけます。<br>なお、お支払い済みの月額料金の返金・日割りでの返金はいたしかねます。</dd></div>
       <div><dt>うまくいかないとき</dt><dd>メールアドレスが分からない、ログインメールが届かないなどの場合は、<a href="mailto:info@b-core.space">info@b-core.space</a> または <a href="https://www.instagram.com/yhyhyear/" target="_blank" rel="noopener">Instagram DM（@yhyhyear）</a> までご連絡ください。こちらで解約のお手続きをいたします。</dd></div>
     </dl>
-    <p style="margin-top:16px;font-size:12px;color:var(--muted)">※ 物販商品（都度購入）、デリバリー野球塾（都度・現金払い）、Zoomレッスン（都度）には解約のお手続きはありません。</p>
+    <p style="margin-top:16px;font-size:12px;color:var(--muted)">※ 物販商品（都度購入）、デリバリー個別指導（都度・現金払い）、Zoomレッスン（都度）には解約のお手続きはありません。</p>
   </div></div></section>
 </div>
 
@@ -1085,11 +1099,11 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <div><dt>メールアドレス</dt><dd><a href="mailto:info@b-core.space">info@b-core.space</a></dd></div>
       <div><dt>サービス名</dt><dd>B-CORE（野球塾）</dd></div>
       <!-- TODO: Zoomレッスンのお支払い方法・時期・税込かどうかが決まったら追記する -->
-      <div><dt>販売価格</dt><dd>無料パーソナル動作診断: 無料<br>Zoomレッスン: 1回（1時間）4,000円<br>デリバリー野球塾: 1時間 4,500円（税込）<br>物販商品: 各商品に表示された価格（税込）</dd></div>
-      <div><dt>商品代金以外の<br>必要料金</dt><dd>インターネット接続料金・通信料金（お客様のご負担）<br>デリバリー野球塾の出張先によっては交通費をご相談させていただく場合があります<br>物販商品の送料（該当する場合は購入画面に表示）</dd></div>
-      <div><dt>お支払い方法</dt><dd>物販商品: クレジットカード決済（Stripe）<br>デリバリー野球塾: レッスン当日に現金でお支払い<br>ご契約中の月額プラン: クレジットカード決済（Stripe）</dd></div>
-      <div><dt>お支払い時期</dt><dd>物販商品: ご購入時に決済。<br>デリバリー野球塾: レッスン当日に現金でお支払い。<br>ご契約中の月額プラン: 毎月、初回決済日と同じ日に自動で決済されます。</dd></div>
-      <div><dt>サービスの提供時期</dt><dd>デリバリー野球塾・Zoomレッスン: お申し込み後に日時を調整のうえ実施いたします。<br>無料パーソナル動作診断: 動画を受け取った後、順次お返しいたします。<br>物販商品: 決済完了後、7営業日以内に発送または受け渡しいたします。</dd></div>
+      <div><dt>販売価格</dt><dd>無料パーソナル動作診断: 無料<br>Zoomレッスン: 1回（1時間）4,000円<br>デリバリー個別指導: 1時間 4,500円（税込）＋交通費<br>LINE指導: 月額 3,000円<!-- TODO: LINE指導の支払い方法・時期・税込/税抜が未確定 --><br>チーム指導・外部指導: お見積り（お問い合わせください）<br>物販商品: 各商品に表示された価格（税込）</dd></div>
+      <div><dt>商品代金以外の<br>必要料金</dt><dd>インターネット接続料金・通信料金（お客様のご負担）<br>デリバリー個別指導の交通費（実費・別途）<br>物販商品の送料（該当する場合は購入画面に表示）</dd></div>
+      <div><dt>お支払い方法</dt><dd>物販商品: クレジットカード決済（Stripe）<br>デリバリー個別指導: レッスン当日に現金でお支払い<br>ご契約中の月額プラン: クレジットカード決済（Stripe）</dd></div>
+      <div><dt>お支払い時期</dt><dd>物販商品: ご購入時に決済。<br>デリバリー個別指導: レッスン当日に現金でお支払い。<br>ご契約中の月額プラン: 毎月、初回決済日と同じ日に自動で決済されます。</dd></div>
+      <div><dt>サービスの提供時期</dt><dd>デリバリー個別指導・Zoomレッスン: お申し込み後に日時を調整のうえ実施いたします。<br>無料パーソナル動作診断: 動画を受け取った後、順次お返しいたします。<br>物販商品: 決済完了後、7営業日以内に発送または受け渡しいたします。</dd></div>
       <div><dt>解約について</dt><dd>ご契約中の月額プランは、<a href="#cancel">解約のお手続きページ</a>から、お客様ご自身でいつでも解約いただけます（メールまたはInstagramのDMでのご連絡でも承ります）。お手続きをされた時点で次回以降の自動更新が停止し、追加のご請求は発生しません。お支払い済みの期間の末日まではサービスをご利用いただけます。</dd></div>
       <div><dt>返品・返金について</dt><dd>サービスの性質上、決済済みの月額料金の返金は承っておりません。期間の途中で解約された場合も、日割りでの返金はいたしかねます（お支払い済みの期間の末日までサービスをご利用いただけます）。<br>物販商品は、商品に破損・不良があった場合に限り、到着後7日以内にご連絡いただければ交換または返金いたします。</dd></div>
       <div><dt>動作環境</dt><dd>インターネットに接続できる端末（Zoomレッスンは Zoom のご利用が可能な環境）</dd></div>
