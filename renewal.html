@@ -388,6 +388,8 @@ main { padding-top: 72px; }
 .pcard__price strong { font-size: clamp(40px, 4.6vw, 54px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
 .pcard__price span { font-size: 14px; color: var(--muted); font-weight: 700; }
 .pcard--wide { grid-column: 1 / -1; }
+.pcard__sub { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.8; }
+.pcard__sub a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding-block: 13px; }
 .hero__once { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .can__more { margin-top: 22px; font-size: 15px; color: var(--muted); }
 .can__more a { margin-left: 8px; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -849,7 +851,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
         <details><summary>無料診断は本当に無料ですか？</summary><p>はい、無料です。お一人様1回限りとさせていただいています。</p></details>
         <details><summary>どんな動画を送ればいいですか？</summary><p>投球・打撃など、見てほしい動作のフォーム動画をお送りください。正面と横から撮った動画がおすすめです。</p></details>
         <details><summary>申し込みはどうすればいいですか？</summary><p>LINEで友だち追加して、メッセージをお送りください。無料診断・LINE指導・Zoomレッスン・デリバリー個別指導、すべてLINEから申し込めます。</p></details>
-        <details><summary>LINE指導では何をしてもらえますか？</summary><p>月額3,000円で、相談・アドバイスは無制限。送っていただいた動画の分析とフィードバックも行います。</p></details>
+        <details><summary>LINE指導では何をしてもらえますか？</summary><p>月額3,000円（税込）で、相談・アドバイスは無制限。送っていただいた動画の分析とフィードバックも行います。お支払いはクレジットカードの毎月自動払いで、<a href="#cancel">いつでもご自身で解約</a>できます。</p></details>
         <details><summary>デリバリー個別指導に交通費はかかりますか？</summary><p>神奈川県内は交通費無料です。県外の場合は交通費を別途いただきます。料金は1時間4,500円（税込）で、レッスン当日に現金でお支払いください。</p></details>
         <details><summary>チームでの指導もお願いできますか？</summary><p>はい、チーム指導・外部指導も承ります。内容・日程・料金はご相談のうえ決めさせていただきますので、<a href="#contact">お問い合わせ</a>ください。</p></details>
       </div>
@@ -893,12 +895,14 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
         <article class="pcard reveal">
           <div class="pcard__tags"><span class="tag tag--blue">オンライン</span><span class="tag">月額</span></div>
           <h3>LINE指導</h3>
-          <div class="pcard__price"><strong>¥3,000</strong><span>/ 月</span></div>
+          <div class="pcard__price"><strong>¥3,000</strong><span>/ 月（税込）</span></div>
           <ul class="check">
             <li>相談・アドバイス無制限</li>
             <li>動画分析・フィードバック</li>
+            <li>クレジットカードで毎月自動払い<small>※いつでもご自身で解約できます</small></li>
           </ul>
-          <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">LINEで申し込む <span class="btn__arrow">→</span></a>
+          <a class="btn" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener" data-stripe="line_coaching" data-stripe-label="申し込む（カード決済） <span class=&quot;btn__arrow&quot;>→</span>">LINEで申し込む <span class="btn__arrow">→</span></a>
+          <p class="pcard__sub" data-stripe-only="line_coaching" hidden>決済後、LINEの友だち追加画面に移ります。<br>まず相談したい方は <a href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">LINEで質問する</a></p>
         </article>
 
         <article class="pcard reveal">
@@ -936,7 +940,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
       <div class="notes">
         <p>お申し込み前に <a href="#legal">特定商取引法に基づく表記</a> をご確認ください。</p>
-        <p>月額プランをご契約中の方の <a href="#cancel">解約のお手続きはこちら</a>。</p>
+        <p>LINE指導をご契約中の方の <a href="#cancel">解約のお手続きはこちら</a>。</p>
       </div>
     </div>
   </section>
@@ -1058,7 +1062,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
   </div></header>
 
   <section class="sec"><div class="wrap"><div class="doc">
-    <p class="doc__lead">月額プラン（ONLINE / ONLINE α / デリバリーお得プラン）をご契約中の方は、下のボタンからご自身でいつでも解約のお手続きができます。締め日や事前のご連絡はありません。お支払い済みの期間の末日まではそのままご利用いただけます。</p>
+    <p class="doc__lead">LINE指導（月額 3,000円）をご契約中の方は、下のボタンからご自身でいつでも解約のお手続きができます。締め日や事前のご連絡はありません。お支払い済みの期間の末日まではそのままご利用いただけます。</p>
     <p class="doc__action"><a href="#" class="btn" data-stripe-portal>解約・お支払い情報の確認へ</a></p>
     <p id="cancelNote" style="font-size:13px;color:var(--muted);margin-bottom:24px">オンラインでの解約手続きは準備中です。お手数ですが、メールまたはInstagramのDMからご連絡ください。</p>
     <dl>
@@ -1088,12 +1092,12 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
       <div><dt>メールアドレス</dt><dd><a href="mailto:info@b-core.space">info@b-core.space</a></dd></div>
       <div><dt>サービス名</dt><dd>B-CORE（野球塾）</dd></div>
       <!-- TODO: Zoomレッスンのお支払い方法・時期・税込かどうかが決まったら追記する -->
-      <div><dt>販売価格</dt><dd>無料パーソナル動作診断: 無料（お一人様1回限り）<br>Zoomレッスン: 1回（1時間）4,000円<br>デリバリー個別指導: 1時間 4,500円（税込）（神奈川県外は別途交通費）<br>LINE指導: 月額 3,000円<!-- TODO: LINE指導の支払い方法・時期・税込/税抜が未確定 --><br>チーム指導・外部指導: お見積り（お問い合わせください）<br>物販商品: 各商品に表示された価格（税込）</dd></div>
+      <div><dt>販売価格</dt><dd>無料パーソナル動作診断: 無料（お一人様1回限り）<br>Zoomレッスン: 1回（1時間）4,000円<br>デリバリー個別指導: 1時間 4,500円（税込）（神奈川県外は別途交通費）<br>LINE指導: 月額 3,000円（税込）<br>チーム指導・外部指導: お見積り（お問い合わせください）<br>物販商品: 各商品に表示された価格（税込）</dd></div>
       <div><dt>商品代金以外の<br>必要料金</dt><dd>インターネット接続料金・通信料金（お客様のご負担）<br>デリバリー個別指導の交通費（神奈川県外の場合のみ・実費）<br>物販商品の送料（該当する場合は購入画面に表示）</dd></div>
-      <div><dt>お支払い方法</dt><dd>物販商品: クレジットカード決済（Stripe）<br>デリバリー個別指導: レッスン当日に現金でお支払い<br>ご契約中の月額プラン: クレジットカード決済（Stripe）</dd></div>
-      <div><dt>お支払い時期</dt><dd>物販商品: ご購入時に決済。<br>デリバリー個別指導: レッスン当日に現金でお支払い。<br>ご契約中の月額プラン: 毎月、初回決済日と同じ日に自動で決済されます。</dd></div>
-      <div><dt>サービスの提供時期</dt><dd>デリバリー個別指導・Zoomレッスン: お申し込み後に日時を調整のうえ実施いたします。<br>無料パーソナル動作診断: 動画を受け取った後、順次お返しいたします。<br>物販商品: 決済完了後、7営業日以内に発送または受け渡しいたします。</dd></div>
-      <div><dt>解約について</dt><dd>ご契約中の月額プランは、<a href="#cancel">解約のお手続きページ</a>から、お客様ご自身でいつでも解約いただけます（メールまたはInstagramのDMでのご連絡でも承ります）。お手続きをされた時点で次回以降の自動更新が停止し、追加のご請求は発生しません。お支払い済みの期間の末日まではサービスをご利用いただけます。</dd></div>
+      <div><dt>お支払い方法</dt><dd>物販商品: クレジットカード決済（Stripe）<br>デリバリー個別指導: レッスン当日に現金でお支払い<br>LINE指導（月額）: クレジットカード決済（Stripe）</dd></div>
+      <div><dt>お支払い時期</dt><dd>物販商品: ご購入時に決済。<br>デリバリー個別指導: レッスン当日に現金でお支払い。<br>LINE指導（月額）: お申し込み時に初回分を決済し、以降は毎月、初回決済日と同じ日に自動で決済されます。</dd></div>
+      <div><dt>サービスの提供時期</dt><dd>LINE指導: 決済完了後、LINEで友だち追加いただいた時点からご利用いただけます。<br>デリバリー個別指導・Zoomレッスン: お申し込み後に日時を調整のうえ実施いたします。<br>無料パーソナル動作診断: 動画を受け取った後、順次お返しいたします。<br>物販商品: 決済完了後、7営業日以内に発送または受け渡しいたします。</dd></div>
+      <div><dt>解約について</dt><dd>LINE指導（月額）は、<a href="#cancel">解約のお手続きページ</a>から、お客様ご自身でいつでも解約いただけます（メールまたはInstagramのDMでのご連絡でも承ります）。お手続きをされた時点で次回以降の自動更新が停止し、追加のご請求は発生しません。お支払い済みの期間の末日まではサービスをご利用いただけます。</dd></div>
       <div><dt>返品・返金について</dt><dd>サービスの性質上、決済済みの月額料金の返金は承っておりません。期間の途中で解約された場合も、日割りでの返金はいたしかねます（お支払い済みの期間の末日までサービスをご利用いただけます）。<br>物販商品は、商品に破損・不良があった場合に限り、到着後7日以内にご連絡いただければ交換または返金いたします。</dd></div>
       <div><dt>動作環境</dt><dd>インターネットに接続できる端末（Zoomレッスンは Zoom のご利用が可能な環境）</dd></div>
     </dl>
@@ -1194,15 +1198,19 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 <script>
 /* =========================================================
    Stripe 決済リンク設定
-   月額プラン（ONLINE / ONLINE α / デリバリーお得プラン）は掲載をやめたため、
-   ここにはスパサブだけを残しています。ご契約中の方の解約は STRIPE_PORTAL から。
+   line_coaching: LINE指導（月額 3,000円・税込）の Payment Link。
+     Stripe 側で「支払い後の動作 → リダイレクト」に https://lin.ee/QpZQsAU を設定する。
+     空のあいだは、ボタンは LINE（友だち追加）に飛ぶ。
+   ご契約中の方の解約は STRIPE_PORTAL から。
    ========================================================= */
 const STRIPE_LINKS = {
+  line_coaching: '',   // ← LINE指導の Payment Link（https://buy.stripe.com/...）を貼る
   spasub_s: 'https://buy.stripe.com/5kQ6oG3PIbU4d797xm5Vu04',   // スパサブ S（上限185）
   spasub_m: 'https://buy.stripe.com/28E3cu71U6zKc35dVK5Vu05',   // スパサブ M（上限185）
   spasub_l: 'https://buy.stripe.com/4gMdR84TM5vG5EH18Y5Vu06'    // スパサブ L（上限185）
 };
 const STRIPE_TEST_LINKS = {
+  line_coaching: '',
   spasub_s: 'https://buy.stripe.com/test_8x2eVf9ZP0Y07KnghebQY02',
   spasub_m: '',
   spasub_l: ''
@@ -1239,6 +1247,15 @@ const stripeLinks = stripeTestMode ? STRIPE_TEST_LINKS : STRIPE_LINKS;
     document.body.appendChild(flag);
   }
 }
+
+// 申し込みボタンを Stripe 決済リンクに差し替える（リンク未設定ならそのまま）
+document.querySelectorAll('[data-stripe]').forEach(el => {
+  const url = stripeLinks[el.dataset.stripe];
+  if (!url) return;
+  el.href = url;
+  if (el.dataset.stripeLabel) el.innerHTML = el.dataset.stripeLabel;
+});
+document.querySelectorAll('[data-stripe-only]').forEach(el => { el.hidden = !stripeLinks[el.dataset.stripeOnly]; });
 
 (function setupSpasubSizes() {
   const item = document.getElementById('spasubItem');
