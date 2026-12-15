@@ -17,8 +17,7 @@
 
 ## 次にやること（優先順）
 
-1. **LINE指導の Stripe 決済リンクを貼る**（オーナーから URL 待ち）
-   - `renewal.html` の `STRIPE_LINKS.line_coaching` に `https://buy.stripe.com/...` を入れる（テスト用は `STRIPE_TEST_LINKS.line_coaching`）。
+1. **LINE指導の Stripe 決済リンク**：本番リンク `https://buy.stripe.com/dRm28q71UcY87MPbNC5Vu09` を `STRIPE_LINKS.line_coaching` に設定済み（2026-12-15）。テスト用 `STRIPE_TEST_LINKS.line_coaching` は空（file:/localhost では LINE に飛ぶ）。残り：オーナー側の Stripe 設定（下記）が済んでいるかの確認。
    - 入れるとプランページの LINE指導ボタンが「申し込む（カード決済）」に変わり、下に「決済後、LINEの友だち追加画面に移ります／まず相談したい方は LINEで質問する」が出る（`data-stripe` / `data-stripe-only` の仕組み）。空のあいだは LINE に飛ぶ。
    - オーナー側の Stripe 設定（依頼済み）：
      - 商品「LINE指導」、継続・毎月・3,000円（税込）
