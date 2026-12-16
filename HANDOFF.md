@@ -75,3 +75,15 @@
 - 確認は Playwright（Chromium はインストール済み）で行う。デスクトップ 1440px と iPhone 13 で、スクロールして `.reveal` を表示させてから撮影する。
 - gstack の `/design-review` の観点で点検済み：コントラスト、12px 未満の文字、タップ領域、見出しの段、エラー。
 - コミットメッセージは日本語。末尾に Co-Authored-By と Claude-Session を付ける。
+
+## LINE 公式アカウントとの連携（2026-12-16）
+
+- ベーシックID：`@512tjvay`（友だち追加リンク https://lin.ee/QpZQsAU）
+- HP のボタンは「最初の一言」が入った状態で LINE を開く（`https://line.me/R/oaMessage/@512tjvay/?<文>`）。
+  - 無料診断の各ボタン → 「無料診断を申し込む」
+  - デリバリーのボタン → 「デリバリー個別指導の相談」
+  - 決済後のありがとうページ（`#thanks-line` / `#thanks-zoom`）→ 「LINE指導を申し込みました」／「Zoomレッスンを申し込みました」
+- LINE 側の応答メッセージは、上の文と**完全に同じ文**をキーワードにする（オーナーが設定）。
+- 本番切り替え後に、Stripe の決済リンク2本の「支払い後のリダイレクト先」を
+  `https://b-core.space/#thanks-line` と `https://b-core.space/#thanks-zoom` に変える（それまでは lin.ee のまま）。
+- タグ運用（オーナー）：無料診断済、LINE指導会員、Zoom、デリバリー、チーム。
