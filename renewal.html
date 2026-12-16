@@ -486,6 +486,17 @@ main { padding-top: 72px; }
 .page-head h1 { margin-top: 6px; font-size: clamp(32px, 5vw, 56px); font-weight: 900; line-height: 1.25; }
 .page-head p:not(.kicker) { margin-top: 10px; color: var(--muted); }
 .page-head + .sec { padding-top: 0; }
+/* ===== 背景写真（白い面にうっすら敷く） ===== */
+.has-photo { --veil: rgba(247,245,240,.92); background: linear-gradient(var(--veil), var(--veil)), var(--photo) center 30% / cover no-repeat; }
+.sec--tint.has-photo { --veil: rgba(239,236,228,.92); }
+@media (max-width: 960px) {
+  .has-photo { --veil: rgba(247,245,240,.94); }
+  .sec--tint.has-photo { --veil: rgba(239,236,228,.94); }
+}
+@media (min-width: 961px) and (hover: hover) {
+  .has-photo { background-attachment: scroll, fixed; }
+}
+
 
 /* ===== ABOUT ===== */
 
@@ -666,7 +677,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     <div class="cover__scroll" aria-hidden="true">SCROLL</div>
   </section>
 
-  <section class="hero">
+  <section class="hero has-photo" style="--photo:url(images/bg/photo-6.webp)">
     <div class="wrap hero__grid">
       <div class="reveal">
         <span class="hero__eyebrow">無料パーソナル動作診断</span>
@@ -741,7 +752,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-8.webp)">
     <div class="wrap">
       <p class="kicker">CONCEPT</p>
       <h2 class="h2 reveal">「一生懸命」だけでは、<br>うまくならない。</h2>
@@ -784,7 +795,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-4.webp)">
     <div class="wrap">
       <p class="kicker">SERVICE</p>
       <h2 class="h2 reveal">B-COREでできること</h2>
@@ -798,7 +809,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     </div>
   </section>
 
-  <section class="sec sec--tint">
+  <section class="sec sec--tint has-photo" style="--photo:url(images/bg/photo-5.webp)">
     <div class="wrap">
       <p class="kicker">FREE DIAGNOSIS</p>
       <h2 class="h2 reveal">無料動作診断の流れ</h2>
@@ -812,7 +823,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-1.webp)">
     <div class="wrap">
       <p class="kicker">COACH</p>
       <h2 class="h2 reveal">コーチ紹介</h2>
@@ -836,14 +847,14 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     </div>
   </section>
 
-  <section class="sec sec--tint">
+  <section class="sec sec--tint has-photo" style="--photo:url(images/bg/photo-3.webp)">
     <div class="wrap center">
       <p class="kicker">PHILOSOPHY</p>
       <p class="statement reveal" style="margin-top:14px">私たちが理想とする人材は、<br><mark>自分から考え、行動できる人材</mark>です。</p>
     </div>
   </section>
 
-  <section class="sec faq-sec">
+  <section class="sec faq-sec has-photo" style="--photo:url(images/bg/photo-7.webp)">
     <div class="wrap">
       <p class="kicker">FAQ</p>
       <h2 class="h2 reveal">よくある質問</h2>
@@ -859,7 +870,7 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-2.webp)">
     <div class="wrap">
       <div class="cta reveal">
         <h2>まずは、課題を知ろう。</h2>
@@ -872,13 +883,13 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== PLAN ===================== -->
 <div class="vpage" id="page-plan">
-  <header class="page-head"><div class="wrap">
+  <header class="page-head has-photo" style="--photo:url(images/bg/photo-4.webp)"><div class="wrap">
     <p class="kicker">PLAN</p>
     <h1>プラン・料金</h1>
     <p>まずは無料の動作診断から。あなたに合った練習を一緒に見つけます。</p>
   </div></header>
 
-  <section class="sec">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-4.webp)">
     <div class="wrap">
       <h2 class="sr-only">プラン一覧</h2>
       <div class="price">
@@ -951,13 +962,13 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== STORE ===================== -->
 <div class="vpage" id="page-store">
-  <header class="page-head"><div class="wrap">
+  <header class="page-head has-photo" style="--photo:url(images/bg/photo-2.webp)"><div class="wrap">
     <p class="kicker">STORE</p>
     <h1>ストア</h1>
     <p>B-COREのオリジナル商品</p>
   </div></header>
 
-  <section class="sec">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-2.webp)">
     <div class="wrap">
       <article class="store reveal" id="spasubItem">
         <div class="ph ph--square" data-ph="PRODUCT PHOTO">
@@ -1000,12 +1011,12 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== COACH ===================== -->
 <div class="vpage" id="page-coach">
-  <header class="page-head"><div class="wrap">
+  <header class="page-head has-photo" style="--photo:url(images/bg/photo-7.webp)"><div class="wrap">
     <p class="kicker">COACH</p>
     <h1>コーチ紹介</h1>
   </div></header>
 
-  <section class="sec">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-7.webp)">
     <div class="wrap">
       <h2 class="sr-only">コーチ一覧</h2>
       <div class="coaches" style="margin-top:0">
@@ -1041,12 +1052,12 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== CONTACT ===================== -->
 <div class="vpage" id="page-contact">
-  <header class="page-head"><div class="wrap">
+  <header class="page-head has-photo" style="--photo:url(images/bg/photo-5.webp)"><div class="wrap">
     <p class="kicker">CONTACT</p>
     <h1>お問い合わせ</h1>
   </div></header>
 
-  <section class="sec"><div class="wrap"><div class="doc">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-5.webp)"><div class="wrap"><div class="doc">
     <p class="doc__lead">体験のご相談、サービス内容のご質問など、以下のいずれかの方法でお気軽にご連絡ください。</p>
     <dl>
       <div><dt>LINE公式アカウント<br><span class="dt-note">おすすめ</span></dt><dd><a class="btn btn--line" href="https://lin.ee/QpZQsAU" target="_blank" rel="noopener">LINEで友だち追加</a><br><span style="color:var(--muted)">無料動作診断・LINE指導・Zoomレッスン・デリバリー個別指導のお申し込みは、LINEからが一番スムーズです。</span></dd></div>
@@ -1059,12 +1070,12 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== CANCEL ===================== -->
 <div class="vpage" id="page-cancel">
-  <header class="page-head"><div class="wrap">
+  <header class="page-head has-photo" style="--photo:url(images/bg/photo-8.webp)"><div class="wrap">
     <p class="kicker">CANCEL</p>
     <h1>解約のお手続き</h1>
   </div></header>
 
-  <section class="sec"><div class="wrap"><div class="doc">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-8.webp)"><div class="wrap"><div class="doc">
     <p class="doc__lead">LINE指導（月額 3,000円）をご契約中の方は、下のボタンからご自身でいつでも解約のお手続きができます。締め日や事前のご連絡はありません。お支払い済みの期間の末日まではそのままご利用いただけます。</p>
     <p class="doc__action"><a href="#" class="btn" data-stripe-portal>解約・お支払い情報の確認へ</a></p>
     <p id="cancelNote" style="font-size:13px;color:var(--muted);margin-bottom:24px">オンラインでの解約手続きは準備中です。お手数ですが、メールまたはInstagramのDMからご連絡ください。</p>
@@ -1081,12 +1092,12 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== LEGAL ===================== -->
 <div class="vpage" id="page-legal">
-  <header class="page-head"><div class="wrap">
+  <header class="page-head has-photo" style="--photo:url(images/bg/photo-3.webp)"><div class="wrap">
     <p class="kicker">LEGAL</p>
     <h1>特定商取引法に基づく表記</h1>
   </div></header>
 
-  <section class="sec"><div class="wrap"><div class="doc">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-3.webp)"><div class="wrap"><div class="doc">
     <dl>
       <div><dt>販売事業者</dt><dd>持丸 春聡</dd></div>
       <div><dt>運営統括責任者</dt><dd>持丸 春聡</dd></div>
@@ -1109,12 +1120,12 @@ footer { background: var(--ink); color: rgba(247,245,240,.72); padding: 56px 0 3
 
 <!-- ===================== PRIVACY ===================== -->
 <div class="vpage" id="page-privacy">
-  <header class="page-head"><div class="wrap">
+  <header class="page-head has-photo" style="--photo:url(images/bg/photo-1.webp)"><div class="wrap">
     <p class="kicker">PRIVACY</p>
     <h1>プライバシーポリシー</h1>
   </div></header>
 
-  <section class="sec"><div class="wrap"><div class="doc">
+  <section class="sec has-photo" style="--photo:url(images/bg/photo-1.webp)"><div class="wrap"><div class="doc">
     <p class="doc__lead">B-CORE（以下「当塾」）は、お客様の個人情報を適切に取り扱うことが社会的責務であると考え、以下のとおりプライバシーポリシーを定めます。</p>
 
     <h2>1. 事業者情報</h2>
