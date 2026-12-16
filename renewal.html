@@ -487,11 +487,12 @@ main { padding-top: 72px; }
 .page-head p:not(.kicker) { margin-top: 10px; color: var(--muted); }
 .page-head + .sec { padding-top: 0; }
 /* ===== 背景写真（白い面にうっすら敷く） ===== */
-.has-photo { --veil: rgba(247,245,240,.8); background: linear-gradient(var(--veil), var(--veil)), var(--photo) center 30% / cover no-repeat; }
-.sec--tint.has-photo { --veil: rgba(239,236,228,.8); }
+.has-photo { --veil: rgba(247,245,240,.72); background: linear-gradient(var(--veil), var(--veil)), var(--photo) center 30% / cover no-repeat; }
+.sec--tint.has-photo { --veil: rgba(239,236,228,.72); }
+.has-photo { --muted: rgba(29, 43, 58, .82); }
 @media (max-width: 960px) {
-  .has-photo { --veil: rgba(247,245,240,.84); }
-  .sec--tint.has-photo { --veil: rgba(239,236,228,.84); }
+  .has-photo { --veil: rgba(247,245,240,.76); }
+  .sec--tint.has-photo { --veil: rgba(239,236,228,.76); }
 }
 @media (min-width: 961px) and (hover: hover) {
   .has-photo { background-attachment: scroll, fixed; }
